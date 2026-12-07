@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PencilBox | Premium Stationery Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --navy:#14264b;
+    --blue:#3565e8;
+    --yellow:#ffc83d;
+    --cream:#fff9e9;
+    --white:#ffffff;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+}
+
+/* NAVBAR */
+
+header{
+    background:var(--navy);
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 5px 20px #0003;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{color:var(--yellow);}
+
+nav{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{color:var(--yellow);}
+
+/* HERO */
+
+.hero{
+    min-height:570px;
+    padding:80px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+    overflow:hidden;
+}
+
+.hero-content{max-width:650px;}
+
+.tag{
+    display:inline-block;
+    background:var(--yellow);
+    padding:12px 22px;
+    border-radius:30px;
+    border:2px solid var(--navy);
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:65px;
+    line-height:1.15;
+    margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--blue);}
+
+.hero p{
+    font-size:19px;
+    color:#586174;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 28px;
+    border-radius:30px;
+    background:var(--blue);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border:2px solid var(--navy);
+    box-shadow:0 6px 0 var(--navy);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 11px 0 var(--navy);
+}
+
+.btn2{
+    background:white;
+    color:var(--navy);
+    margin-left:10px;
+}
+
+/* 3D HERO OBJECT */
+
+.hero-art{
+    width:350px;
+    height:350px;
+    min-width:250px;
+    background:var(--yellow);
+    border:5px solid var(--navy);
+    border-radius:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:145px;
+    transform:perspective(700px) rotateY(-15deg) rotateX(8deg);
+    box-shadow:20px 25px 0 var(--navy);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:perspective(700px) rotateY(-15deg) translateY(0);}
+    50%{transform:perspective(700px) rotateY(10deg) translateY(-18px);}
+}
+
+/* SECTION COMMON */
+
+section{padding:75px 6%;}
+
+.section-title{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.section-sub{
+    text-align:center;
+    color:#667085;
+    font-size:17px;
+    margin-bottom:45px;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    border:2px solid #e7e7e7;
+    box-shadow:0 8px 0 #dce1eb;
+    transition:.4s;
+}
+
+.feature:hover{
+    transform:translateY(-12px) rotateX(5deg);
+    box-shadow:0 18px 25px #14264b25;
+}
+
+.feature .icon{font-size:45px;margin-bottom:15px;}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:28px;
+}
+
+.product{
+    background:white;
+    padding:28px 20px;
+    text-align:center;
+    border-radius:22px;
+    border:2px solid #e6e6e6;
+    box-shadow:0 10px 0 #dce1eb;
+    transition:.4s;
+    transform-style:preserve-3d;
+}
+
+.product:hover{
+    transform:perspective(800px) rotateX(7deg) rotateY(-5deg) translateY(-12px);
+    box-shadow:0 20px 30px #14264b30;
+}
+
+.product-icon{
+    font-size:75px;
+    margin:15px 0 20px;
+    filter:drop-shadow(5px 7px 3px #0002);
+}
+
+.product h3{font-size:22px;margin-bottom:12px;}
+
+.price{
+    font-size:19px;
+    font-weight:bold;
+    color:var(--blue);
+    margin-bottom:18px;
+}
+
+.product button{
+    border:none;
+    background:var(--blue);
+    color:white;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.product button:hover{
+    background:var(--navy);
+    transform:scale(1.07);
+}
+
+/* CART */
+
+.cart-section{
+    background:white;
+    margin:20px 6%;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px #0001;
+    text-align:center;
+}
+
+.cart-list{
+    margin:25px auto;
+    max-width:650px;
+    text-align:left;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    gap:10px;
+}
+
+.cart-item button{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.total{
+    font-size:25px;
+    font-weight:bold;
+    margin:20px;
+}
+
+/* OFFERS */
+
+.offer{
+    background:var(--yellow);
+    text-align:center;
+    border-radius:25px;
+    padding:65px 20px;
+    border:3px solid var(--navy);
+    box-shadow:0 12px 0 var(--navy);
+}
+
+.offer h2{font-size:38px;margin-bottom:20px;}
+
+.offer p{font-size:20px;margin-bottom:25px;}
+
+/* ABOUT */
+
+.about{
+    text-align:center;
+    max-width:950px;
+    margin:auto;
+    line-height:1.9;
+    font-size:18px;
+}
+
+/* TEAM */
+
+.team{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    max-width:900px;
+    margin:auto;
+}
+
+.member{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 8px 20px #0001;
+    transition:.3s;
+}
+
+.member:hover{transform:translateY(-10px);}
+
+.avatar{
+    height:100px;
+    width:100px;
+    border-radius:50%;
+    background:var(--yellow);
+    border:3px solid var(--navy);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    font-weight:bold;
+    margin:0 auto 18px;
+}
+
+/* FAQ */
+
+.faq{
+    max-width:800px;
+    margin:15px auto;
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 4px 12px #0001;
+}
+
+.faq h3{margin-bottom:10px;}
+
+/* CONTACT */
+
+.contact-form{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px #0002;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:16px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.contact-form textarea{height:120px;resize:vertical;}
+
+.contact-form button{
+    width:100%;
+    padding:15px;
+    background:var(--blue);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+    line-height:2;
+}
+
+footer span{color:var(--yellow);}
+
+/* ANIMATION */
+
+.reveal{
+    animation:appear 1s ease both;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(35px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+    header{flex-direction:column;gap:18px;}
+    nav{justify-content:center;gap:14px;}
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero h1{font-size:43px;}
+    .hero-art{width:250px;height:250px;font-size:100px;}
+    .section-title{font-size:30px;}
+}
+
+@media(max-width:480px){
+    nav{gap:12px;}
+    nav a{font-size:13px;}
+    .hero h1{font-size:36px;}
+    .btn{padding:13px 17px;}
+    .btn2{margin:15px 0 0;}
+    section{padding:55px 5%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✏️ Pencil<span>Box</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#offers">Offers</a>
+        <a href="#bulk">Bulk Order</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="hero-content reveal">
+        <div class="tag">🎒 Back to School Sale — 20% OFF</div>
+        <h1>School ki har cheez,<br><span>ek click</span> mein.</h1>
+        <p>Copy, pen, pencil, geometry box aur bag — achhi quality, sahi daam, ghar tak delivery.</p>
+        <a href="#products" class="btn">Abhi Order Karein</a>
+        <a href="#products" class="btn btn2">Products Dekhein</a>
+    </div>
+
+    <div class="hero-art">📚</div>
+</section>
+
+<!-- FEATURES -->
+
+<section>
+    <h2 class="section-title">Why Choose PencilBox? ✨</h2>
+    <p class="section-sub">Shopping made easy and exciting!</p>
+
+    <div class="features">
+        <div class="feature">
+            <div class="icon">⭐</div>
+            <h3>Best Quality</h3>
+            <p>Premium quality stationery products.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">💰</div>
+            <h3>Best Prices</h3>
+            <p>Affordable prices for everyone.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Your favourite products at your doorstep.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">💖</div>
+            <h3>Happy Shopping</h3>
+            <p>Easy and enjoyable shopping experience.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+    <h2 class="section-title">Our Products 📚</h2>
+    <p class="section-sub">Choose your favourite stationery products.</p>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<!-- CART -->
+
+<div class="cart-section" id="cart">
+    <h2 class="section-title">🛒 Your Cart</h2>
+    <div class="cart-list" id="cartItems">
+        Your cart is empty.
+    </div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+    <button class="btn" onclick="checkout()">Place Order</button>
+</div>
+
+<!-- OFFERS -->
+
+<section id="offers">
+    <div class="offer">
+        <h2>🎉 Special Offers</h2>
+        <p><b>Get 10% OFF on Stationery Combos!</b></p>
+        <p>Make your school shopping more exciting.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<!-- BULK ORDER -->
+
+<section id="bulk">
+    <h2 class="section-title">Bulk Orders 📦</h2>
+    <p class="section-sub">Need stationery in large quantities?</p>
+    <div style="text-align:center;line-height:2;">
+        <p>Contact us for school and group orders.</p>
+        <a href="#contact" class="btn">Send Enquiry</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="section-title">About PencilBox ✏️</h2>
+    <div class="about">
+        <p>PencilBox is your favourite stationery shopping destination. We provide notebooks, pens, pencils, colours and many more school essentials.</p>
+        <p>Our mission is to make learning creative and enjoyable!</p>
+        <p><b>Learn. Create. Shine.</b></p>
+    </div>
+</section>
+
+<!-- TEAM -->
+
+<section id="team">
+    <h2 class="section-title">Hamari Team 👨‍👨‍👦</h2>
+    <p class="section-sub">Ye hain PencilBox ke banane wale.</p>
+
+    <div class="team">
+        <div class="member">
+            <div class="avatar">A</div>
+            <h3>Ayush</h3>
+            <p>Team Member</p>
+        </div>
+        <div class="member">
+            <div class="avatar">M</div>
+            <h3>Munna</h3>
+            <p>Team Member</p>
+        </div>
+        <div class="member">
+            <div class="avatar">P</div>
+            <h3>Prince.K</h3>
+            <p>Team Member</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq">
+        <h3>1. What products do you sell?</h3>
+        <p>We sell school stationery and art supplies.</p>
+    </div>
+
+    <div class="faq">
+        <h3>2. Can I place bulk orders?</h3>
+        <p>Yes, you can contact us for bulk orders.</p>
+    </div>
+
+    <div class="faq">
+        <h3>3. How can I contact you?</h3>
+        <p>Use our contact form below.</p>
+    </div>
+
+    <div class="faq">
+        <h3>4. Do you offer discounts?</h3>
+        <p>Yes, we provide special offers on selected products.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <h2 class="section-title">Contact Us 📩</h2>
+    <p class="section-sub">We would love to hear from you!</p>
+
+    <form class="contact-form" onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>✏️ PencilBox</h2>
+    <p>Learn. Create. Shine.</p>
+    <p>© 2026 PencilBox. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* PRODUCT DATA */
+
+const products = [
+    {name:"Pencil",price:10,icon:"✏️"},
+    {name:"Notebook",price:50,icon:"📓"},
+    {name:"Pen",price:15,icon:"🖊️"},
+    {name:"Colours",price:80,icon:"🎨"},
+    {name:"Geometry Box",price:100,icon:"📐"},
+    {name:"Scissors",price:30,icon:"✂️"},
+    {name:"School Bag",price:450,icon:"🎒"},
+    {name:"Eraser",price:5,icon:"🧽"}
+];
+
+let cart = [];
+
+const productList = document.getElementById("productList");
+
+products.forEach((p,index)=>{
+    productList.innerHTML += `
+        <div class="product">
+            <div class="product-icon">${p.icon}</div>
+            <h3>${p.name}</h3>
+            <div class="price">Price: ₹${p.price}</div>
+            <button onclick="addToCart(${index})">Add to Cart</button>
+        </div>
+    `;
+});
+
+/* ADD TO CART */
+
+function addToCart(index){
+    const product = products[index];
+    const existing = cart.find(item=>item.name===product.name);
+
+    if(existing){
+        existing.quantity++;
+    }else{
+        cart.push({...product,quantity:1});
+    }
+
+    updateCart();
+}
+
+/* UPDATE CART */
+
+function updateCart(){
+    const cartItems = document.getElementById("cartItems");
+    const totalElement = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if(cart.length===0){
+        cartItems.innerHTML="Your cart is empty.";
+    }
+
+    cart.forEach((item,index)=>{
+        total += item.price*item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.icon} ${item.name} × ${item.quantity}</span>
+                <span>₹${item.price*item.quantity}</span>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    totalElement.innerText=total;
+}
+
+/* REMOVE ITEM */
+
+function removeItem(index){
+    cart[index].quantity--;
+
+    if(cart[index].quantity===0){
+        cart.splice(index,1);
+    }
+
+    updateCart();
+}
+
+/* CHECKOUT */
+
+function checkout(){
+    if(cart.length===0){
+        alert("Please add products to your cart first!");
+        return;
+    }
+
+    alert("Thank you for shopping at PencilBox! Your cart total is ₹"+document.getElementById("total").innerText);
+}
+
+/* CONTACT FORM */
+
+function sendMessage(event){
+    event.preventDefault();
+    alert("Thank you! Your message has been received in this demo.");
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
